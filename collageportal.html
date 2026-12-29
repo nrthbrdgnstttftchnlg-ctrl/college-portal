@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northbridge Institute of Technology - Student Portal</title>
+    <style>
+        :root {
+            --primary-color: #1a3c5e; /* Deep College Blue */
+            --secondary-color: #f4f7fa;
+            --accent-color: #2874a6;
+            --text-dark: #333;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--secondary-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: var(--white);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            width: 90%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            text-align: center;
+            font-size: 1.4em;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 5px rgba(40, 116, 166, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: var(--primary-color);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8em;
+            color: #777;
+        }
+
+        /* Simple tab switching */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        .tab.active {
+            background-color: white;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .form-section {
+            display: none;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="logo">🎓 Northbridge Institute of Technology</div>
+        <div class="subtitle">Student Information System (SIS)</div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('login')">Login</div>
+        <div class="tab" onclick="switchTab('register')">Register / Reset</div>
+    </div>
+
+    <div class="form-container">
+        
+        <!-- LOGIN FORM -->
+        <div id="login" class="form-section active">
+            <h2>Student Login</h2>
+            <label for="login-email">University Email Address</label>
+            <input type="email" id="login-email" placeholder="name@northbridge.edu" required>
+            
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter your password" required>
+            
+            <button onclick="handleLogin()">Secure Login</button>
+        </div>
+
+        <!-- REGISTER/RESET FORM -->
+        <div id="register" class="form-section">
+            <h2>Account Recovery / Registration</h2>
+            <p style="font-size:0.85em; color:#666;">Please enter your details to verify identity and reset access.</p>
+            
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" placeholder="John Doe" required>
+
+            <label for="reg-email">University Email Address</label>
+            <input type="email" id="reg-email" placeholder="name@northbridge.edu" required>
+
+            <label for="reg-phone">Phone Number (For Verification)</label>
+            <input type="tel" id="reg-phone" placeholder="+1 555-0123" required>
+
+            <label for="reg-password">New Password</label>
+            <input type="password" id="reg-password" placeholder="Create a strong password" required>
+
+            <button onclick="handleRegister()">Submit & Verify</button>
+        </div>
+
+    </div>
+    
+    <div class="footer-note">
+        © 2023 Northbridge Institute of Technology. All rights reserved.<br>
+        Secure Connection: SSL/TLS Encrypted
+    </div>
+</div>
+
+<script>
+    function switchTab(tabId) {
+        // Hide all forms
+        document.querySelectorAll('.form-section').forEach(el => el.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+        
+        // Show selected form and tab
+        document.getElementById(tabId).classList.add('active');
+        event.target.classList.add('active');
+    }
+
+    function handleLogin() {
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+        
+        // In a real scenario, this would send data to a server.
+        // For your test, we just log it to the console so you can see what was entered.
+        console.log("LOGIN ATTEMPT:", { email: email, password: password });
+        alert("Login attempt recorded.\nEmail: " + email);
+    }
+
+    function handleRegister() {
+        const name = document.getElementById('reg-name').value;
+        const email = document.getElementById('reg-email').value;
+        const phone = document.getElementById('reg-phone').value;
+        const password = document.getElementById('reg-password').value;
+
+        // Log the data to console (F12 in browser) so you can see what they entered.
+        console.log("REGISTRATION/RESET DATA:", { name: name, email: email, phone: phone, password: password });
+        
+        alert("Details submitted for verification.\nName: " + name + "\nPhone: " + phone);
+    }
+</script>
+
+</body>
+</html>
